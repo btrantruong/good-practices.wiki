@@ -23,6 +23,7 @@ After creating a PR, you'll be showed a high-level summary of the difference bet
 
 Other useful commands (to be updated): 
 `git branch` shows what branch you're on
+
 `git branch --set-upstream-to <remote-branch>` set the default upstream for the current branch.
 A convenient shorthand for `--set-upstream-to` is `git push -u origin local-branch`
 
