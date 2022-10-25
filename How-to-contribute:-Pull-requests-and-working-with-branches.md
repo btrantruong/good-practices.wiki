@@ -26,6 +26,14 @@ Other useful commands (to be updated):
 
 - `git branch --set-upstream-to <remote-branch>` set the default upstream for the current branch.
  A convenient shorthand for `--set-upstream-to` is `git push -u origin local-branch`
+- Delete local branch and remote branch: 
+  `git push -d <remote_name> <branchname>`
+  `git branch -d <branchname>` 
+- One command to prune branches that are no longer on remote:
+  `git fetch -p && for branch in $(git for-each-ref --format '%(refname) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {sub("refs/heads/", "", $1); print $1}'); do git branch -D $branch; done`
+  Taken from [here](https://stackoverflow.com/a/33548037)
 
 This sets the upstream association for any future push/pull attempts automatically.
 For more details, checkout this [detailed explanation about upstream branches and tracking](https://stackoverflow.com/a/10002469/319204).
+
+
