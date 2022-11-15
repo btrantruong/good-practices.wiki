@@ -47,7 +47,7 @@ To run those jobs, we need to route them through use the Slurm Workload Manager 
 [SLURM manual](https://slurm.schedmd.com/squeue.html)
 
 The basic commands are:
-- `sbatch {script-name}`: send script to allocator to run
+- `sbatch {bash-script-name}`: send job script to allocator to run. This bash script specify the script(s) & execution order, along with other things like the resources and how you want to receive update messages
  - (alternatively, `srun`, see [difference between sbatch and srun](https://stackoverflow.com/a/43799481))
 - `squeue -u {iu-user-name}`: check status of your jobs in the queue 
  - alternatively, use [HPC Everywhere](https://hpceverywhere.iu.edu/) for a GUI 
