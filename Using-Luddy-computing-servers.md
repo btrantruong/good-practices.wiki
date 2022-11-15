@@ -36,7 +36,7 @@ man screen  (from the command line)
 
 [Cheatsheet for screens](https://www.chpc.utah.edu/documentation/software/screen.php)
 
-## 4. Running small jobs: Tunnel Jupyter notebook to local (to be updated
+## 4. Running small jobs: Tunnel Jupyter notebook to local (to be updated)
 
 ## 5. Running big jobs: Schedule jobs using SLURM
 For most remote servers, using screens is sufficient. 
@@ -89,3 +89,12 @@ Notes/References:
 - [Cheatsheet for SLURM](https://slurm.schedmd.com/pdfs/summary.pdf)
 - [Tutorial to use IU Big computers](https://godzillabutnicer.com/how-to-use-python-on-hpc-for-indiana-university-students/)
 - [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
+
+##6. Transfer data from local to server
+(Courtesy of Chris Torres)
+After you are finished working, you'll probably want to copy some document from the server to your local machine. On your local machine, navigate to the folder you want to save the file in and use `scp` (safe copy) command:
+
+scp user@server.something.edu:/path/to/file.py path/in/local/computer/where/file_will_be_saved
+
+e.g.
+scp baotruon@kj.luddy.indiana.edu:/scratch/baotruon/file_to_copy.py .
