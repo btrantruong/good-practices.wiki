@@ -79,10 +79,11 @@ snakemake --nolock --snakefile {snakefilename} --cores 5
 #or
 python3 ./my_program.py my_program_arguments
 ```
-
 If your program can take advantage of multiple processors, add a line specifying number of CPUs needed per task into the batch script 
 `#SBATCH --cpu-per-task=12` 
 `OMP_NUM_THREADS` set this var to prevent the number of requested CPUs exceeds the number available per node 
+
+[IU Script generator](https://hpceverywhere.iu.edu/jobscript) helps you figure out how much resource is available (differs among servers) & creates a template for you.
 
 Notes/References:
 - [Cheatsheet for SLURM](https://slurm.schedmd.com/pdfs/summary.pdf)
