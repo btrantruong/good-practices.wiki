@@ -14,7 +14,7 @@ I highly recommend using conda or miniconda to set up your environment.
 - This is a typical environment for our data analysis workflow: 
 ```conda create -n {env_name} -c bioconda -c conda-forge -c anaconda python=3.7 snakemake jupyterlab pandas jupyter jupyter_nbextensions_configurator nb_conda black isort flake8 pytest neovim snakefmt fastparquet pyarrow networkx scikit-learn```
 
-## 3. Use screen to keep jobs running on remote
+## 3. Running small jobs: Use screen to keep jobs running on remote
 *screen session* will continue operation even if you loose connection to the remote system you're running the screen on.
 
 Basic workflow:
@@ -36,11 +36,13 @@ man screen  (from the command line)
 
 [Cheatsheet for screens](https://www.chpc.utah.edu/documentation/software/screen.php)
 
-## 4. Schedule jobs using SLURM
+## 4. Running small jobs: Tunnel Jupyter notebook to local (to be updated
+
+## 5. Running big jobs: Schedule jobs using SLURM
 For most remote servers, using screens is sufficient. 
 However, for Indiana University [research supercomputers](https://kb.iu.edu/d/alde), e.g., Quartz, Carbonate, BigRed, etc., any script taking longer than 20 minutes will get killed. 
 To run those jobs, we need to route them through use the Slurm Workload Manager to coordinate resource management and job scheduling.
-## SLURM resource manager
+### SLURM resource manager
 [IU page on Slurm](https://kb.iu.edu/d/awrz)
 [SLURM manual](https://slurm.schedmd.com/squeue.html)
 
