@@ -43,51 +43,46 @@ To run those jobs, we need to route them through use the Slurm Workload Manager 
 [IU page on Slurm](https://kb.iu.edu/d/awrz)
 [SLURM manual](https://slurm.schedmd.com/squeue.html)
 
-`sbatch`
-`srun`
-`squeue`
-`scancel`
-`sinfo`
+The basic commands are:
+- `sbatch {script-name}`: send script to allocator to run
+ - (alternatively, `srun`, see [difference between sbatch and srun](https://stackoverflow.com/a/43799481))
+- `squeue -u {iu-user-name}`: check status of your jobs in the queue 
+ - alternatively, use [HPC Everywhere](https://hpceverywhere.iu.edu/) for a GUI 
+- `scancel {job-id}`: cancel job
+- `sinfo {job-id}`: detailed status of job
 
-`squeue -u baotruon`: check my jobs in the queue
-
-job script: 
-- at least 1 executable line 
-- followed by a list of options specifying the resources 
-Example: 
-a job script for running serial batch job 
+See an example of a job script:
 ```
 #!/bin/bash
-
-#SBATCH -J job_name
-#SBATCH -p general
-#SBATCH -o filename_%j.txt
-#SBATCH -e filename_%j.err
-#SBATCH --mail-type=ALL
-#SBATCH --mail-user=username@iu.edu
+#####  Constructed by HPC everywhere #####
+#SBATCH --mail-user={your-iuid}@iu.edu
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --time=02:00:00
-#SBATCH --mem=16G
+#SBATCH --cpus-per-task=5
+#SBATCH --time=3-23:59:00
+#SBATCH --mail-type=FAIL,BEGIN,END
+#SBATCH --job-name={jobname}
 
-#Load any modules that your program needs
-module load modulename
+######  Module commands #####
+#Load any modules that your program needs, e.g: module load modulename
+source {path to conda, e.g: /N/u/johndoe/Carbonate/miniconda3/etc/profile.d/conda.sh}
+conda activate {env-name}
 
-#Run your program
-srun ./my_program my_program_arguments
+######  Job commands go below this line #####
+cd {directory of script}
+echo '###### Some message ######'
+# Run your program as how you'd do on local
+snakemake --nolock --snakefile {snakefilename} --cores 5
+#or
+python3 ./my_program.py my_program_arguments
 ```
 
 If your program can take advantage of multiple processors, add a line specifying number of CPUs needed per task into the batch script 
 `#SBATCH --cpu-per-task=12` 
 `OMP_NUM_THREADS` set this var to prevent the number of requested CPUs exceeds the number available per node 
-```
-#Run your program
-export OMP_NUM_THREADS=12
-srun ./my_program my_program_arguments
-```
 
 Notes/References:
-[Cheatsheet for SLURM](https://slurm.schedmd.com/pdfs/summary.pdf)
-[Tutorial to use HPC Everywhere](https://alexandersol.org/supercomputing-for-the-rest-of-us/)
-[Tutorial to use IU Big computers](https://godzillabutnicer.com/how-to-use-python-on-hpc-for-indiana-university-students/)
-[All about IU high performance computing for research](https://kb.iu.edu/d/apes)
+- [Cheatsheet for SLURM](https://slurm.schedmd.com/pdfs/summary.pdf)
+- [Tutorial to use HPC Everywhere](https://alexandersol.org/supercomputing-for-the-rest-of-us/)
+- [Tutorial to use IU Big computers](https://godzillabutnicer.com/how-to-use-python-on-hpc-for-indiana-university-students/)
+- [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
