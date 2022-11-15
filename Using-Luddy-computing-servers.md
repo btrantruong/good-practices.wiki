@@ -86,6 +86,5 @@ If your program can take advantage of multiple processors, add a line specifying
 
 Notes/References:
 - [Cheatsheet for SLURM](https://slurm.schedmd.com/pdfs/summary.pdf)
-- [Tutorial to use HPC Everywhere](https://alexandersol.org/supercomputing-for-the-rest-of-us/)
 - [Tutorial to use IU Big computers](https://godzillabutnicer.com/how-to-use-python-on-hpc-for-indiana-university-students/)
 - [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
