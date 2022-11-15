@@ -91,7 +91,7 @@ Notes/References:
 - [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
 
 ## 6. Transfer data from local to server
-(Courtesy of [Chris Torres-Lugo] (https://github.com/ChrisTorresLugo))
+(Courtesy of [Chris Torres-Lugo](https://github.com/ChrisTorresLugo))
 
 After you are finished working, you'll probably want to copy some document from the server to your local machine. On your local machine, navigate to the folder you want to save the file in and use `scp` (safe copy) command:
 
