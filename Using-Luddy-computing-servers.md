@@ -90,7 +90,7 @@ Notes/References:
 - [Tutorial to use IU Big computers](https://godzillabutnicer.com/how-to-use-python-on-hpc-for-indiana-university-students/)
 - [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
 
-##6. Transfer data from local to server
+## 6. Transfer data from local to server
 (Courtesy of Chris Torres)
 After you are finished working, you'll probably want to copy some document from the server to your local machine. On your local machine, navigate to the folder you want to save the file in and use `scp` (safe copy) command:
 
