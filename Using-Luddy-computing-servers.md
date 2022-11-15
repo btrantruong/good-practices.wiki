@@ -4,7 +4,10 @@ You can see what accounts you already have or request for a new account [here](h
 
 # Working with remote servers
 ## 1. Access server using ssh 
-`ssh username@burrow.luddy.indiana.edu`.  Just replace username with your IU username or a group account you may be using and specify the desired server you want to log into in place of burrow.luddy.indiana.edu.  You will be prompted for your IU passphrase or the passphrase of a group account and, in some cases, you may have to do DUO 2-factor authentication.
+`ssh username@burrow.luddy.indiana.edu`.  Just replace username with your IU username or a group account you may be using and specify the desired server you want to log into in place of `burrow.luddy.indiana.edu`. 
+Note that the server name has to match with the exact name of [domains offered by IU](https://uisapp2.iu.edu/confluence-prd/pages/viewpage.action?pageId=114491559)
+You will be prompted for your IU passphrase or the passphrase of a group account and, in some cases, you may have to do DUO 2-factor authentication.
+If you're outside of campus, you might have to use [IU VPN service](https://kb.iu.edu/d/aygt)
 
 See more here about [remote login and file transfer](https://uisapp2.iu.edu/confluence-prd/display/SOICKB/SSH+Remote+Logins+and+File+Transfer+to+Linux+Servers)
 
@@ -36,7 +39,21 @@ man screen  (from the command line)
 
 [Cheatsheet for screens](https://www.chpc.utah.edu/documentation/software/screen.php)
 
-## 4. Running small jobs: Tunnel Jupyter notebook to local (to be updated)
+## 4. Running small jobs: Tunnel Jupyter notebook to local 
+The following is notes for jupyter tunneling after you've set up everything as instructed by [ljvmiranda921's note on running a jupyter notebook on server](https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/)
+User `lsof -i :<port-number>` to get process id, then `kill <pid>` to stop listening on local host 
+
+`lsof -ti:5901 | xargs kill -9` #find pid and kill 
+
+Since I already wrote function in .bashrc (for remote) and in .bash_profile (for local). We just have to do: 
+
+`remoteuser@remotehost: jpt 8888`
+
+and ("jupyter tunnel")
+
+`localuser@localhost: jptt remote-name 8888 8889` 
+
+Then open jupyter by typing `[localhost:8888](http://localhost:8888)` into your browser. Password is nothing, so just press login
 
 ## 5. Running big jobs: Schedule jobs using SLURM
 For most remote servers, using screens is sufficient. 
