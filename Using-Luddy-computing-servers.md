@@ -15,25 +15,26 @@ I highly recommend using conda or miniconda to set up your environment.
 ```conda create -n {env_name} -c bioconda -c conda-forge -c anaconda python=3.7 snakemake jupyterlab pandas jupyter jupyter_nbextensions_configurator nb_conda black isort flake8 pytest neovim snakefmt fastparquet pyarrow networkx scikit-learn```
 
 ## 3. Use screen to keep jobs running on remote
-https://www.chpc.utah.edu/documentation/software/screen.php
-- screen session will continue operation even if you loose connection to the remote system your running 'screen' on.
- 2.1. type `screen` to start a session. `screen -ls` to see all sessions currently active
+*screen session* will continue operation even if you loose connection to the remote system you're running the screen on.
 
-Flags commonly used with the screen command:
-screen -ls (lists your screen session)
-screen -S  sessionname (name your screen session)
-screen -r  (resume)
-exit (end screen session)
+Basic workflow:
+1. `screen`: starts a session
+ - alternatively: `screen -S {session-name}`: name your screen session to come back to it later
+2. Run script in the screen as you'd do normally
+3. Once you begin your application within your 'screen' session you are able to detach from the session without closing your application (e.g, you have to log out of the server). To do this type use: `^a d (Ctl+a+d)` or `screen -d`
+4. To come back to the screen session at a later time, log in to the node you had the screen running and attach to the screen by `screen -r` (resume session) or `screen -r {session-name or id}` if you have multiple screens running
+Other commands:
+- `screen -ls`: see all sessions currently active
+
 Common commands to use within a screen session (again ^ means the cntl key)
-^a ?   (Help)
-^a d  (Detach screen from this terminal)
-^a 0   (Switch to window number 0 (or 1, 2, 3...9))
+* ^a ?   (Help)
+* ^a d  (Detach screen from this terminal)
+* ^a 0   (Switch to window number 0 (or 1, 2, 3...9))
+* exit (end screen session)
 For a full list of screen flags and cntrl (^) commands:
 man screen  (from the command line)
 
-Once you begin your application within your 'screen' session you are able to detach from the session without closing your application. To do this you simply type: ctrl+a d. You can also type screen -d to accomplish the same
-
-To come back to the screen session at a later time, log in to the node you set the screen session up on and type screen -r. If you have more than one screen running, you can use screen -r <sessionname>
+[Cheatsheet for screens](https://www.chpc.utah.edu/documentation/software/screen.php)
 
 ## 4. Schedule jobs using SLURM
 For most remote servers, using screens is sufficient. 
