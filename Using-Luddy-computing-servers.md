@@ -91,11 +91,13 @@ Notes/References:
 - [All about IU high performance computing for research](https://kb.iu.edu/d/apes)
 
 ## 6. Transfer data from local to server
-(Courtesy of Chris Torres)
+(Courtesy of [Chris Torres-Lugo] (https://github.com/ChrisTorresLugo))
+
 After you are finished working, you'll probably want to copy some document from the server to your local machine. On your local machine, navigate to the folder you want to save the file in and use `scp` (safe copy) command:
 
 `scp user@server.something.edu:/path/to/file.py path/in/local/computer/where/file_will_be_saved`
 
 e.g.:
 Assuming you're in the destination folder on local, do:
+
 `scp baotruon@kj.luddy.indiana.edu:/scratch/baotruon/file_to_copy.py .`
