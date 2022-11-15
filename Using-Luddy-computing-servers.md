@@ -101,3 +101,6 @@ e.g.:
 Assuming you're in the destination folder on local, do:
 
 `scp baotruon@kj.luddy.indiana.edu:/scratch/baotruon/file_to_copy.py .`
+or use the recursive flag to copy folder:
+
+`scp -r baotruon@kj.luddy.indiana.edu:/scratch/baotruon/folder_to_copy .`
